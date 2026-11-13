@@ -7,7 +7,8 @@ class Product < ApplicationRecord
 
     # Active Storage（商品画像）
     has_one_attached :photo
-
+    
+    has_many :cart_items
     has_many :order_details
     has_many :orders, through: :order_details
 
