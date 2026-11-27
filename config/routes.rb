@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resources :customers
+  resources :employees
 
   get "orders/new"
   get "mypage/show"
