@@ -3,7 +3,20 @@ class CustomersController < ApplicationController
 
   # GET /customers or /customers.json
   def index
-    @customers = Customer.all
+   return @customers = Customer.all if params[:name].blank? && params[:age].blank?
+
+    # 条件が2つとも指定されている場合
+   if params[:name].present? && params[:age].present?
+     @customers = Customer.where(["name like ? and age = ?", "%#{params[:name]}%", "#{params[:age]}"]);
+   else
+      # nameの条件だけ指定されている場合
+     if params[:name].present?
+       @customers = Customer.where(["name like ?", "%#{params[:name]}%"]);
+      # ageの条件だけ指定されている場合
+     else
+       @customers = Customer.where(["age = ?", "#{params[:age]}"]);
+     end
+   end
   end
 
   # GET /customers/1 or /customers/1.json

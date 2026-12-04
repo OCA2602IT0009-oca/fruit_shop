@@ -73,3 +73,6 @@ gem 'enum_help'
 
 # Ransack
 gem 'ransack'
+
+# Ransack
+gem 'ransack'
